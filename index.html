@@ -316,7 +316,7 @@ async function fillEpisodes(){
     {data:"2026-12-02",hora:"10:00",titulo:"The World's Strongest Witch",searchTitle:"Sekai Saikyou no Majo, Hajimemashita",episodio:9,recent:true},
     {data:"2026-12-02",hora:"10:00",titulo:"Sasaki and Peeps Season 2",searchTitle:"Sasaki to Pii-chan Season 2",episodio:9,recent:true},
     {data:"2026-12-02",hora:"11:45",titulo:"Magic Knight Rayearth (2026)",searchTitle:"Magic Knight Rayearth (2026)",episodio:9,recent:true}
-   .filter(ep=>{
+   ].filter(ep=>{
     const timestamp=Date.parse(ep.data+"T"+timeFor(ep)+":00-03:00");
     return Number.isFinite(timestamp)&&timestamp<=now&&timestamp>=now-week;
    });
