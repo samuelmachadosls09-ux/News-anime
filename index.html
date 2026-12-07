@@ -306,17 +306,17 @@ async function fillEpisodes(){
    const timeFor=ep=>/^\d{2}:\d{2}$/.test(String(ep.hora||""))?ep.hora:"23:59";
    const now=Date.now(),week=7*24*60*60*1000;
    const recentItems=[
-    {data:"2026-11-25",hora:"09:30",titulo:"The Detective Is Already Dead Season 2",searchTitle:"Tantei wa Mou, Shindeiru. Season 2",episodio:8,recent:true},
-    {data:"2026-11-25",hora:"10:00",titulo:"The World's Strongest Witch",searchTitle:"Sekai Saikyou no Majo, Hajimemashita",episodio:8,recent:true},
-    {data:"2026-11-25",hora:"10:00",titulo:"Sasaki and Peeps Season 2",searchTitle:"Sasaki to Pii-chan Season 2",episodio:8,recent:true},
-    {data:"2026-11-25",hora:"11:45",titulo:"Magic Knight Rayearth (2026)",searchTitle:"Magic Knight Rayearth (2026)",episodio:8,recent:true},
-    {data:"2026-11-25",hora:"12:00",titulo:"The Prince of Tennis II: U-17 World Cup",searchTitle:"Shin Tennis no Oujisama: U-17 World Cup - Kesshou Member Ketteisen",episodio:9,recent:true},
-    {data:"2026-11-25",hora:"12:30",titulo:"Dandivine",searchTitle:"Juuou Mujin Dandivine",episodio:8,recent:true},
-    {data:"2026-11-25",hora:"12:45",titulo:"A Returner's Magic Should Be Special Season 2",searchTitle:"Kikansha no Mahou wa Tokubetsu desu 2nd Season",episodio:8,recent:true},
-    {data:"2026-11-24",hora:"09:25",titulo:"Nia Liston: The Merciless Maiden",searchTitle:"Kyouran Reijou Nia Liston",episodio:8,recent:true},
-    {data:"2026-11-24",hora:"10:00",titulo:"The Cold Sato-san Is Only Sweet to Me",searchTitle:"Shiotaiou no Satou-san ga Ore ni dake Amai",episodio:8,recent:true},
-    {data:"2026-11-24",hora:"11:00",titulo:"Super Psychic Policeman Chojo",searchTitle:"Choujun! Choujou Senpai",episodio:8,recent:true}
-   ].filter(ep=>{
+    {data:"2026-11-30",hora:"00:00",titulo:"Maomao no Hitorigoto 3rd Season",searchTitle:"Kusuriya no Hitorigoto 3rd Season",episodio:9,recent:true},
+    {data:"2026-11-30",hora:"06:00",titulo:"Hotaru no Yomeiri: Choitashi",searchTitle:"Hotaru no Yomeiri: Choitashi",episodio:8,recent:true},
+    {data:"2026-11-30",hora:"09:30",titulo:"Hello, I Am a Witch and My Crush Wants Me to Make a Love Potion!",searchTitle:"Doumo, Suki na Hito ni Horegusuri wo Irai Sareta Majo desu.",episodio:9,recent:true},
+    {data:"2026-11-30",hora:"10:00",titulo:"So What's Wrong with Getting Reborn as a Goblin?",searchTitle:"Tensei Goblin Dakedo Shitsumon Aru?",episodio:9,recent:true},
+    {data:"2026-12-01",hora:"09:25",titulo:"Nia Liston: The Merciless Maiden",searchTitle:"Kyouran Reijou Nia Liston",episodio:9,recent:true},
+    {data:"2026-12-01",hora:"10:00",titulo:"The Cold Sato-san Is Only Sweet to Me",searchTitle:"Shiotaiou no Satou-san ga Ore ni dake Amai",episodio:9,recent:true},
+    {data:"2026-12-02",hora:"09:30",titulo:"The Detective Is Already Dead Season 2",searchTitle:"Tantei wa Mou, Shindeiru. Season 2",episodio:9,recent:true},
+    {data:"2026-12-02",hora:"10:00",titulo:"The World's Strongest Witch",searchTitle:"Sekai Saikyou no Majo, Hajimemashita",episodio:9,recent:true},
+    {data:"2026-12-02",hora:"10:00",titulo:"Sasaki and Peeps Season 2",searchTitle:"Sasaki to Pii-chan Season 2",episodio:9,recent:true},
+    {data:"2026-12-02",hora:"11:45",titulo:"Magic Knight Rayearth (2026)",searchTitle:"Magic Knight Rayearth (2026)",episodio:9,recent:true}
+   .filter(ep=>{
     const timestamp=Date.parse(ep.data+"T"+timeFor(ep)+":00-03:00");
     return Number.isFinite(timestamp)&&timestamp<=now&&timestamp>=now-week;
    });
