@@ -305,21 +305,7 @@ async function fillEpisodes(){
    const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
    const timeFor=ep=>/^\d{2}:\d{2}$/.test(String(ep.hora||""))?ep.hora:"23:59";
    const now=Date.now(),week=7*24*60*60*1000;
-   const recentItems=[
-    {data:"2026-11-30",hora:"00:00",titulo:"Maomao no Hitorigoto 3rd Season",searchTitle:"Kusuriya no Hitorigoto 3rd Season",episodio:9,recent:true},
-    {data:"2026-11-30",hora:"06:00",titulo:"Hotaru no Yomeiri: Choitashi",searchTitle:"Hotaru no Yomeiri: Choitashi",episodio:8,recent:true},
-    {data:"2026-11-30",hora:"09:30",titulo:"Hello, I Am a Witch and My Crush Wants Me to Make a Love Potion!",searchTitle:"Doumo, Suki na Hito ni Horegusuri wo Irai Sareta Majo desu.",episodio:9,recent:true},
-    {data:"2026-11-30",hora:"10:00",titulo:"So What's Wrong with Getting Reborn as a Goblin?",searchTitle:"Tensei Goblin Dakedo Shitsumon Aru?",episodio:9,recent:true},
-    {data:"2026-12-01",hora:"09:25",titulo:"Nia Liston: The Merciless Maiden",searchTitle:"Kyouran Reijou Nia Liston",episodio:9,recent:true},
-    {data:"2026-12-01",hora:"10:00",titulo:"The Cold Sato-san Is Only Sweet to Me",searchTitle:"Shiotaiou no Satou-san ga Ore ni dake Amai",episodio:9,recent:true},
-    {data:"2026-12-02",hora:"09:30",titulo:"The Detective Is Already Dead Season 2",searchTitle:"Tantei wa Mou, Shindeiru. Season 2",episodio:9,recent:true},
-    {data:"2026-12-02",hora:"10:00",titulo:"The World's Strongest Witch",searchTitle:"Sekai Saikyou no Majo, Hajimemashita",episodio:9,recent:true},
-    {data:"2026-12-02",hora:"10:00",titulo:"Sasaki and Peeps Season 2",searchTitle:"Sasaki to Pii-chan Season 2",episodio:9,recent:true},
-    {data:"2026-12-02",hora:"11:45",titulo:"Magic Knight Rayearth (2026)",searchTitle:"Magic Knight Rayearth (2026)",episodio:9,recent:true}
-   ].filter(ep=>{
-    const timestamp=Date.parse(ep.data+"T"+timeFor(ep)+":00-03:00");
-    return Number.isFinite(timestamp)&&timestamp<=now&&timestamp>=now-week;
-   });
+   const recentItems=[];
    const resolvedRecent=[];
    for(const ep of recentItems){
     try{
@@ -415,121 +401,121 @@ document.getElementById('closeModal').onclick=()=>document.getElementById('modal
 /* Notícias atuais: nove matérias verificadas, com leitura dentro do News Anime */
 const newsItems=[
   {
-    "kicker": "TRAILER OFICIAL · ESTREIA PREVISTA PARA 2028 · 8 DEZ 2026",
-    "date": "08/12/2026",
-    "sourceName": "ORICON NEWS · Aniplex/Crunchyroll",
-    "title": "Ghost of Tsushima: Legends revela trailer e anuncia Kappei Yamaguchi",
-    "summary": "A Aniplex e a Crunchyroll divulgaram o primeiro trailer de Ghost of Tsushima: Legends e anunciaram Kappei Yamaguchi no elenco japonês. A série está prevista para 2028; ainda não há dia ou mês de estreia.",
+    "kicker": "ANÚNCIO · TEASER EM 19 DEZ 2026 · 14 DEZ 2026",
+    "date": "14/12/2026",
+    "sourceName": "Anime News Network · Shonen Jump/TOHO",
+    "title": "Ultimate Exorcist Kiyoshi ganhará anime de TV",
+    "summary": "A adaptação para televisão do mangá de Shoichi Usui foi anunciada. O primeiro teaser está previsto para 19 de dezembro, durante a Jump Festa 2027. Até o momento, não foi divulgada uma data de estreia para a série.",
     "details": [
-      "O trailer apresenta a invasão mongol de Tsushima e a figura do Fantasma. Kappei Yamaguchi se junta a Mayumi Saco e Shinya Fukumatsu no elenco de vozes.",
-      "A estreia está prevista para 2028, sem data mais específica confirmada."
+      "O anúncio confirma a produção de um anime para televisão. O teaser será apresentado no canal oficial da TOHO animation e durante a Jump Festa 2027, em 19 de dezembro.",
+      "Estúdio, equipe principal e janela de estreia ainda precisam de confirmação oficial."
     ],
-    "image": "https://us.oricon-group.com/upimg/detail/9000/9607/img660/ghost-of-tsushima-legends-still-01.jpg",
-    "source": "https://us.oricon-group.com/news/9607/"
+    "image": "https://placehold.co/900x520/100d1c/faf7ff?text=ULTIMATE+EXORCIST+KIYOSHI",
+    "source": "https://www.animenewsnetwork.com/news/"
   },
   {
-    "kicker": "ESTREIA INTERNACIONAL · MARÇO DE 2027 · 9 DEZ 2026",
-    "date": "09/12/2026",
-    "sourceName": "Anime.com News · anúncio da Crunchyroll",
-    "title": "Filme de Diários de uma Apotecária confirma sessões internacionais em março",
-    "summary": "A Crunchyroll anunciou em 9 de dezembro que The Apothecary Diaries: The Late Lady's Treasure chegará aos cinemas em 26 de março de 2027 em territórios internacionais. O anúncio consultado não especifica todos os países; a data brasileira ainda não foi confirmada.",
+    "kicker": "TEASER · ESTREIA EM ABRIL DE 2027 · 14 DEZ 2026",
+    "date": "14/12/2026",
+    "sourceName": "ACGCH · anúncio da produção",
+    "title": "Zeikin de Katta Hon confirma anime para abril de 2027",
+    "summary": "A adaptação do mangá sobre o cotidiano de uma biblioteca revelou teaser, elenco principal e previsão de estreia para abril de 2027. KENN, Ai Kayano e Katsuyuki Konishi estão entre as vozes anunciadas.",
     "details": [
-      "O filme estreia no Japão em 11 de dezembro de 2026. A distribuição internacional será realizada pela Crunchyroll em parceria com a Sony Pictures Entertainment.",
-      "A data de 26 de março de 2027 foi anunciada para o lançamento internacional, mas a disponibilidade em cada país deve ser confirmada localmente."
+      "A produção divulgou arte promocional, vídeo teaser e comentários do elenco. A estreia está prevista para abril de 2027.",
+      "A data exata de lançamento e a disponibilidade em serviços no Brasil ainda não foram anunciadas."
     ],
-    "image": "https://img.youtube.com/vi/6ssyGUZNrEk/hqdefault.jpg",
-    "source": "https://www.anime.com/news/apothecary-diaries-film-march-26-theaters-crunchyroll"
+    "image": "https://placehold.co/900x520/100d1c/faf7ff?text=ZEIKIN+DE+KATTA+HON",
+    "source": "https://acgch.com/en/latest"
   },
   {
-    "kicker": "NOVO PV · ESTREIA EM 6 JAN 2027 · 9 DEZ 2026",
-    "date": "09/12/2026",
-    "sourceName": "Anime.com News · site oficial",
-    "title": "SSS-Class Revival Hunter divulga novo vídeo e confirma estreia em janeiro",
-    "summary": "Um novo vídeo promocional revelou mais integrantes da equipe, a música de abertura e a estreia do anime em 6 de janeiro de 2027. A produção também apresentou novidades do elenco.",
+    "kicker": "2ª TEMPORADA · ESTREIA EM 12 JAN 2027 · 14 DEZ 2026",
+    "date": "14/12/2026",
+    "sourceName": "ACGCH · anúncio oficial",
+    "title": "Iseleve confirma estreia da 2ª temporada em janeiro",
+    "summary": "A segunda temporada de I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too (Iseleve) estreia no Japão em 12 de janeiro de 2027. Um segundo vídeo promocional e as músicas-tema também foram revelados.",
     "details": [
-      "A estreia japonesa foi confirmada para 6 de janeiro de 2027. Horários e disponibilidade de streaming no Brasil devem ser tratados separadamente, conforme anúncios locais.",
-      "O vídeo promocional e as informações de equipe foram divulgados em 9 de dezembro."
+      "A transmissão japonesa está prevista para 12 de janeiro, com exibição antecipada no serviço FOD a partir de 11 de janeiro.",
+      "A data e a plataforma de lançamento no Brasil ainda precisam ser confirmadas localmente."
     ],
-    "image": "https://img.youtube.com/vi/XDrusRjw_2A/hqdefault.jpg",
-    "source": "https://www.anime.com/news/sss-class-revival-hunter-anime-premiere-date-main-pv"
+    "image": "https://placehold.co/900x520/100d1c/faf7ff?text=ISELEVE+SEASON+2",
+    "source": "https://acgch.com/en/latest"
+  },
+  {
+    "kicker": "ADAPTAÇÃO ANUNCIADA · JULHO DE 2027 · 13 DEZ 2026",
+    "date": "13/12/2026",
+    "sourceName": "MANTANWEB · anúncio da produção",
+    "title": "Girl Meets Rock! ganhará anime de televisão em julho de 2027",
+    "summary": "O mangá musical Girl Meets Rock!, publicado na plataforma Jump+, foi confirmado como anime de TV para julho de 2027. A produção foi anunciada com A-1 Pictures e Psyde Kick Studio.",
+    "details": [
+      "A adaptação foi anunciada em 13 de dezembro. A janela divulgada é julho de 2027.",
+      "Ainda não há dia de estreia, grade de transmissão ou confirmação de streaming no Brasil."
+    ],
+    "image": "https://placehold.co/900x520/100d1c/faf7ff?text=GIRL+MEETS+ROCK",
+    "source": "https://en.mantan-web.jp/Anime/"
+  },
+  {
+    "kicker": "ESTREIA EM 7 JAN 2027 · NOVO VISUAL · 13 DEZ 2026",
+    "date": "13/12/2026",
+    "sourceName": "ACGCH · anúncio oficial",
+    "title": "Isshiki-san wa Koi wo Shiritai estreia em 7 de janeiro",
+    "summary": "A comédia romântica confirmou estreia japonesa em 7 de janeiro de 2027 e revelou uma arte especial. Asaka interpretará a música de encerramento, intitulada “Koi no DING DONG”.",
+    "details": [
+      "A transmissão japonesa está programada para AT-X, com distribuição antecipada em serviços locais.",
+      "A disponibilidade no Brasil e o horário de lançamento em plataformas internacionais ainda não foram confirmados."
+    ],
+    "image": "https://placehold.co/900x520/100d1c/faf7ff?text=ISSHIKI-SAN",
+    "source": "https://acgch.com/en/latest"
   },
   {
     "kicker": "ANÚNCIO NA CCXP26 · ESTREIA GLOBAL EM ABRIL DE 2027 · 7 DEZ 2026",
     "date": "07/12/2026",
     "sourceName": "Garena · comunicado oficial",
     "title": "Free Fire: Daybreak revela elenco e confirma lançamento mundial gratuito",
-    "summary": "Após a exibição mundial do primeiro episódio na CCXP26, em São Paulo, Garena e KADOKAWA confirmaram que Free Fire: Daybreak estará disponível gratuitamente no YouTube a partir de abril de 2027, em mais de dez idiomas, incluindo português. O elenco brasileiro anunciado inclui Erika Menezes como Kelly, Maitê Cunha como Moco e Silvio Giraldi como Hayato.",
+    "summary": "Garena e KADOKAWA confirmaram que Free Fire: Daybreak estará disponível gratuitamente no YouTube a partir de abril de 2027, em mais de dez idiomas, incluindo português. O elenco brasileiro anunciado inclui Erika Menezes, Maitê Cunha e Silvio Giraldi.",
     "details": [
-      "A série acompanha Kelly, de 16 anos, em Nova Alvorada, onde ela se envolve no Projeto Florescer e desperta uma habilidade extraordinária. A animação é do studio CANDYBOX, com direção de Ken Takahashi.",
-      "O primeiro episódio teve estreia mundial na CCXP26 em 5 de dezembro, com dublagem e legendas em português brasileiro. A estreia ampla no YouTube está prevista para abril de 2027; não há dia exato anunciado."
+      "A animação é do studio CANDYBOX, com direção de Ken Takahashi. O primeiro episódio teve exibição mundial na CCXP26.",
+      "A estreia ampla no YouTube está prevista para abril de 2027; não há dia exato anunciado."
     ],
     "image": "https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/20267/5b972bb62fa5e7f8da7832cf008667b0.jpeg",
     "source": "https://ff.garena.com/pt/article/1753"
   },
   {
-    "kicker": "ADAPTAÇÃO ANUNCIADA · SEM DATA DE ESTREIA · 7 DEZ 2026",
-    "date": "07/12/2026",
-    "sourceName": "Anime News Network · anúncio da Kadokawa",
-    "title": "The Cynical Knight and Gentle Princess ganhará anime de TV",
-    "summary": "Kadokawa confirmou a adaptação para televisão do mangá de Umetarō Aoi. A obra acompanha o cavaleiro Lux e a princesa Cronya, que passam a dividir a vida em um castelo antigo e a construir pequenas casas para fadas. O anúncio veio acompanhado de uma ilustração comemorativa da autora.",
-    "details": [
-      "A história combina fantasia, romance e cotidiano. A adaptação foi confirmada, mas ainda não foram divulgados estúdio, equipe, elenco de vozes, plataforma ou janela de estreia.",
-      "O mangá é publicado pela Square Enix em Monthly Shonen Gangan. O quinto volume japonês está previsto para 11 de dezembro de 2026."
-    ],
-    "image": "https://www.ganganonline.com/secure/title/1878/title_thumbnail_main/400035.webp?expires=1774569600&hash=JST6kOPCnrAvX3xFNyR-0g",
-    "source": "https://my.worldacg.com/news/2026-12-06/the-cynical-knight-and-the-gentle-princess-fantasy-romance-manga-gets-tv-anime/.244536"
-  },
-  {
     "kicker": "CCXP26 · CRUNCHYROLL EM 2027 · 7 DEZ 2026",
     "date": "07/12/2026",
-    "sourceName": "Crunchyroll · teaser oficial",
+    "sourceName": "Crunchyroll · anúncio na CCXP26",
     "title": "SPY x FAMILY confirma 4ª temporada na Crunchyroll em 2027",
-    "summary": "A Crunchyroll confirmou durante seu painel na CCXP26 que a quarta temporada de SPY x FAMILY será transmitida em 2027. Um teaser oficial foi divulgado, mas a plataforma ainda não informou o mês ou o dia de estreia.",
+    "summary": "A Crunchyroll confirmou durante seu painel na CCXP26 que a quarta temporada de SPY x FAMILY será transmitida em 2027. O mês e o dia de estreia ainda não foram informados.",
     "details": [
-      "O anúncio foi feito em São Paulo em 6 de dezembro e o teaser foi publicado no canal oficial da Crunchyroll. A confirmação inclui a exibição da temporada na plataforma em 2027.",
-      "A data exata, a quantidade de episódios e a programação semanal ainda não foram anunciadas. Por isso, o site informa apenas a janela confirmada."
+      "O anúncio foi feito em São Paulo em 6 de dezembro e inclui a exibição da temporada na plataforma em 2027.",
+      "A data exata, a quantidade de episódios e a programação semanal ainda não foram anunciadas."
     ],
-    "image": "https://img.youtube.com/vi/6ssyGUZNrEk/hqdefault.jpg",
-    "source": "https://www.youtube.com/watch?v=6ssyGUZNrEk"
+    "image": "https://placehold.co/900x520/100d1c/faf7ff?text=SPY+X+FAMILY",
+    "source": "https://www.crunchyroll.com/news"
   },
   {
     "kicker": "TRAILER PRINCIPAL · ESTREIA NA NETFLIX EM 4 FEV 2027 · 3 DEZ 2026",
     "date": "03/12/2026",
     "sourceName": "ONE PIECE.com · anúncio oficial",
     "title": "THE ONE PIECE ganha trailer principal e confirma estreia mundial",
-    "summary": "A nova adaptação da saga East Blue, produzida pelo WIT Studio, chega mundialmente à Netflix em 4 de fevereiro de 2027. O anúncio de 3 de dezembro trouxe o trailer principal, uma segunda arte promocional e a confirmação de vozes japonesas para Zoro, Nami, Usopp, Sanji e outros personagens.",
+    "summary": "A nova adaptação da saga East Blue, produzida pelo WIT Studio, chega mundialmente à Netflix em 4 de fevereiro de 2027. O anúncio trouxe o trailer principal e novidades do elenco japonês.",
     "details": [
-      "A série reconta o início da jornada de Luffy a partir do arco East Blue e é uma produção separada do anime de TV que já está em exibição.",
-      "A Netflix também publicou o trailer e a data de estreia no Tudum. A disponibilidade será mundial, segundo o anúncio oficial."
+      "A série reconta o início da jornada de Luffy e é uma produção separada do anime de TV em exibição.",
+      "A Netflix também publicou o trailer e a data de estreia no Tudum."
     ],
     "image": "https://img.youtube.com/vi/dywWkusTgcU/hqdefault.jpg",
     "source": "https://one-piece.com/news/83709/index.html"
   },
   {
-    "kicker": "NOVO TRAILER · MÚSICAS-TEMA · ESTREIA EM 13 JAN 2027 · 2 DEZ 2026",
+    "kicker": "NOVO TRAILER · ESTREIA EM 13 JAN 2027 · 2 DEZ 2026",
     "date": "02/12/2026",
-    "sourceName": "Site oficial de Spice and Wolf · Anime Corner",
-    "title": "Spice and Wolf: 2ª temporada revela trailer, músicas e nova voz",
-    "summary": "A segunda temporada de Spice and Wolf: MERCHANT MEETS THE WISE WOLF divulgou seu trailer principal em 2 de dezembro e confirmou estreia na TV Tokyo em 13 de janeiro de 2027. Megumi Han entra no elenco como Tote Col.",
+    "sourceName": "Site oficial de Spice and Wolf",
+    "title": "Spice and Wolf: 2ª temporada revela trailer e músicas-tema",
+    "summary": "A segunda temporada de Spice and Wolf: MERCHANT MEETS THE WISE WOLF confirmou estreia na TV Tokyo em 13 de janeiro de 2027. Megumi Han entra no elenco como Tote Col.",
     "details": [
-      "A abertura será “Futari ga Futari de Iru Tame ni”, da Saucy Dog, e o encerramento será “Sharin”, da Laura day romance.",
-      "A transmissão japonesa começa no bloco noturno de 13 de janeiro, às 24h JST. A Crunchyroll confirmou anteriormente a distribuição da temporada em diversos territórios, incluindo a América do Sul."
+      "A abertura será interpretada por Saucy Dog e o encerramento por Laura day romance.",
+      "A disponibilidade e o horário no Brasil devem ser confirmados pela plataforma de streaming."
     ],
     "image": "https://img.youtube.com/vi/f57L5B90WSM/hqdefault.jpg",
     "source": "https://spice-and-wolf.com/news/detail_261202_03.html"
-  },
-  {
-    "kicker": "ADIADO PARA 2027 · PRIMEIRAS IMAGENS · 27 NOV 2026",
-    "date": "27/11/2026",
-    "sourceName": "Anime.com Newsroom · comunicado do estúdio ame pippin",
-    "title": "Daisy's Life, novo filme de Masaaki Yuasa, é adiado para 2027",
-    "summary": "O estúdio ame pippin confirmou que Daisy's Life (Hinagiku no Jinsei) chegará aos cinemas japoneses em 2027, em vez da janela de 2026 anunciada anteriormente. O comunicado trouxe as primeiras imagens da animação, um pequeno clipe e sete novos nomes da equipe. A data exata ainda não foi divulgada.",
-    "details": [
-      "Dirigido por Masaaki Yuasa, o longa adapta o romance de Banana Yoshimoto, com design original de personagens inspirado nas ilustrações de Yoshitomo Nara. A produção reúne ame pippin e Miyu Productions, com ASMIK Ace na produção.",
-      "Entre os novos nomes estão Izumi Murakami no design de personagens e Tomotaka Kubo na direção de arte. A história acompanha Daisy, uma menina de seis anos que conhece Dahlia após a morte da mãe."
-    ],
-    "image": "https://assets.anime.com/updates-media/news-hero/daisys-life-anime-film-2027-first-visuals-9097901bec324996.jpg",
-    "source": "https://www.anime.com/news/daisys-life-anime-film-2027-first-visuals"
   }
 ];
 function openNews(index){
